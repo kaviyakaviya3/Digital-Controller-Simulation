@@ -1,0 +1,61 @@
+DIGITAL CONTROLLER SIMULATION - VALIDATION LOG
+Run time : 2026-12-10T01:01:18
+Python   : 3.12.3 on Linux 6.18.44-fc-v1478
+Data     : synthetic / fictional practice data only
+======================================================================
+[1] INPUT INTEGRITY (originals must be unchanged)
+    OK  practice-data.csv
+    OK  data-dictionary.csv
+    OK  validation-template.csv
+    OK  reference-docs/task-brief.pdf
+    OK  reference-docs/submission-checklist.pdf
+    OK  reference-docs/learning-guide.pdf
+    Result: all originals unchanged
+
+[2] TRUTH TABLE written: output/truth-table.csv (16 rows)
+
+[3] VALIDATION TESTS
+T01 Normal input   | practice-data.csv case T08 | reset='0', enable='1', input_a='1', input_b='1'
+    Expected : output=1
+    Observed : output=1
+    Status   : PASS
+
+T02 Missing input  | synthetic SYN-M01          | reset='0', enable='1', input_a='1', input_b=''
+    Expected : ERROR_MISSING_INPUT
+    Observed : ERROR_MISSING_INPUT
+    Status   : PASS
+
+T03 Constraint     | synthetic SYN-V01          | reset='0', enable='1', input_a='2', input_b='1'
+    Expected : ERROR_INVALID_VALUE
+    Observed : ERROR_INVALID_VALUE
+    Status   : PASS
+
+T04 Full truth table | all 16 rows of practice-data.csv
+    T01: reset='0', enable='0', input_a='0', input_b='0' -> expected 0, observed 0  OK
+    T02: reset='0', enable='0', input_a='0', input_b='1' -> expected 0, observed 0  OK
+    T03: reset='0', enable='0', input_a='1', input_b='0' -> expected 0, observed 0  OK
+    T04: reset='0', enable='0', input_a='1', input_b='1' -> expected 0, observed 0  OK
+    T05: reset='0', enable='1', input_a='0', input_b='0' -> expected 0, observed 0  OK
+    T06: reset='0', enable='1', input_a='0', input_b='1' -> expected 0, observed 0  OK
+    T07: reset='0', enable='1', input_a='1', input_b='0' -> expected 0, observed 0  OK
+    T08: reset='0', enable='1', input_a='1', input_b='1' -> expected 1, observed 1  OK
+    T09: reset='1', enable='0', input_a='0', input_b='0' -> expected 0, observed 0  OK
+    T10: reset='1', enable='0', input_a='0', input_b='1' -> expected 0, observed 0  OK
+    T11: reset='1', enable='0', input_a='1', input_b='0' -> expected 0, observed 0  OK
+    T12: reset='1', enable='0', input_a='1', input_b='1' -> expected 0, observed 0  OK
+    T13: reset='1', enable='1', input_a='0', input_b='0' -> expected 0, observed 0  OK
+    T14: reset='1', enable='1', input_a='0', input_b='1' -> expected 0, observed 0  OK
+    T15: reset='1', enable='1', input_a='1', input_b='0' -> expected 0, observed 0  OK
+    T16: reset='1', enable='1', input_a='1', input_b='1' -> expected 0, observed 0  OK
+    Expected : 16/16 rows equal expected_output
+    Observed : 16/16 rows equal expected_output
+    Status   : PASS
+
+T05 Reset priority | practice T16 (reset=1) vs T08 (reset=0), enable=a=b=1
+    Expected : reset=1 -> 0; reset=0 -> 1
+    Observed : reset=1 -> 0; reset=0 -> 1
+    Status   : PASS
+
+======================================================================
+SUMMARY: 5/5 tests PASS; input integrity OK
+Results file: validation/validation-results.csv

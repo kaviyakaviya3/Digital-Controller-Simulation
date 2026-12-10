@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,output=1,output=1,PASS,input/practice-data.csv case T08; validation/validation-log.txt section T01
+T02,Missing or empty input,ERROR_MISSING_INPUT,ERROR_MISSING_INPUT,PASS,validation/synthetic-inputs.csv SYN-M01 (synthetic); validation/validation-log.txt section T02
+T03,Constraint violation,ERROR_INVALID_VALUE,ERROR_INVALID_VALUE,PASS,validation/synthetic-inputs.csv SYN-V01 (synthetic); validation/validation-log.txt section T03
+T04,Full truth table regression,16/16 rows equal expected_output,16/16 rows equal expected_output,PASS,input/practice-data.csv all rows; validation/validation-log.txt section T04
+T05,Reset priority over enable,reset=1 -> 0; reset=0 -> 1,reset=1 -> 0; reset=0 -> 1,PASS,input/practice-data.csv cases T16 and T08; validation/validation-log.txt section T05
