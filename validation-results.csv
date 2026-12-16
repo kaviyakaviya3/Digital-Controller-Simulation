@@ -1,6 +1,19 @@
-test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,output=1,output=1,PASS,input/practice-data.csv case T08; validation/validation-log.txt section T01
-T02,Missing or empty input,ERROR_MISSING_INPUT,ERROR_MISSING_INPUT,PASS,validation/synthetic-inputs.csv SYN-M01 (synthetic); validation/validation-log.txt section T02
-T03,Constraint violation,ERROR_INVALID_VALUE,ERROR_INVALID_VALUE,PASS,validation/synthetic-inputs.csv SYN-V01 (synthetic); validation/validation-log.txt section T03
-T04,Full truth table regression,16/16 rows equal expected_output,16/16 rows equal expected_output,PASS,input/practice-data.csv all rows; validation/validation-log.txt section T04
-T05,Reset priority over enable,reset=1 -> 0; reset=0 -> 1,reset=1 -> 0; reset=0 -> 1,PASS,input/practice-data.csv cases T16 and T08; validation/validation-log.txt section T05
+test_id,expected,observed,pass_fail,evidence
+T01,0,0,PASS,matched supplied expected_output
+T02,0,0,PASS,matched supplied expected_output
+T03,0,0,PASS,matched supplied expected_output
+T04,0,0,PASS,matched supplied expected_output
+T05,0,0,PASS,matched supplied expected_output
+T06,0,0,PASS,matched supplied expected_output
+T07,0,0,PASS,matched supplied expected_output
+T08,1,1,PASS,matched supplied expected_output
+T09,0,0,PASS,matched supplied expected_output
+T10,0,0,PASS,matched supplied expected_output
+T11,0,0,PASS,matched supplied expected_output
+T12,0,0,PASS,matched supplied expected_output
+T13,0,0,PASS,matched supplied expected_output
+T14,0,0,PASS,matched supplied expected_output
+T15,0,0,PASS,matched supplied expected_output
+T16,0,0,PASS,matched supplied expected_output
+EDGE_MISSING,REJECT,REJECT,PASS,EDGE_MISSING: missing input_a
+EDGE_RANGE,REJECT,REJECT,PASS,EDGE_RANGE: input_a=2 violates 1-bit constraint (allowed 0 or 1)

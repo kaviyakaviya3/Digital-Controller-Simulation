@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (reset=0, enable=1, input_a=1, input_b=1)",1,1,PASS,Python reference-model check; supplied practice row T08 also matches (expected_output=1).
+T02,Missing input (input_a blank),REJECT,REJECT,PASS,validate_data.py rejected missing input_a; no value was silently substituted.
+T03,Constraint violation (input_a=2; valid range 0 or 1),REJECT,REJECT,PASS,validate_data.py rejected out-of-range one-bit input_a=2.
