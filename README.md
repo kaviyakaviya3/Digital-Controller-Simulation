@@ -53,3 +53,15 @@ Important limitation: this environment did not have an HDL simulator installed w
 - The brief does not define timing, clocking, latency, electrical characteristics, or a physical interface.
 - The active-high reset interpretation and combinational behavior are documented assumptions inferred from the supplied table.
 - This is not a hardware-tested or production-ready design.
+## Simulation Results
+
+The Verilog testbench was executed using Icarus Verilog.
+
+- Total checks: 19
+- Passed: 19
+- Failed: 0
+- Result: ALL TESTS PASSED
+
+### Simulation Evidence
+
+![Simulation Result](simulation-result.png)
