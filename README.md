@@ -189,5 +189,7 @@ Python input validation completed with 18 successful checks and zero failures.
 Icarus Verilog simulation completed with 19 successful checks and zero failures.
 
 The project includes source files, testbench, validation results, simulation evidence, and documentation.
-![Simulation Result](simulation-result.png)
+
+![Simulation Result](https://github.com/kaviyakaviya3/Digital-Controller-Simulation/raw/main/simulation-result.png)
+
 **Project Status: Simulation Completed Successfully.**
