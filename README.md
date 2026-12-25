@@ -1,67 +1,193 @@
-# Digital Controller (Simulated) — Verilog
+# Digital Controller (Simulated) — Verilog HDL
 
-## 1. Purpose
-This project implements a small synthesizable combinational digital controller from the supplied fictional practice dataset. It is a simulation/learning exercise, not a real client or production controller.
+## 1. Project Overview
 
-## 2. Source inputs
-- `practice-data-original.csv`: the supplied 16-row practice input (preserved as a separate working copy).
-- `data-dictionary.csv`: supplied field definitions.
-- `validation-template-original.csv`: original blank validation template.
-- All records are synthetic practice data.
+This project implements a small synthesizable combinational digital controller using Verilog HDL.
 
-The input fields are `case_id`, `reset`, `enable`, `input_a`, `input_b`, and `expected_output`. The dictionary describes each signal as a fictional practice value; no physical units are specified.
+The project is based on a fictional practice dataset provided as part of a VLSI Design Internship learning task.
 
-## 3. Assumptions and design decisions
-1. `reset`, `enable`, `input_a`, and `input_b` are one-bit binary signals, so only 0 and 1 are accepted.
-2. Reset is interpreted as active-high because all supplied rows with `reset=1` have `expected_output=0`.
-3. The output is asserted only when reset is deasserted and enable, input_a, and input_b are all 1.
-4. The resulting Boolean function is `output_y = (~reset) & enable & input_a & input_b`.
-5. This is combinational logic; there is no clock or stored state because the brief does not specify sequential behavior.
-6. Missing or out-of-range CSV values are rejected by the input-validation script rather than silently coerced.
+This is a simulation and learning exercise. It is not a real client project or a production hardware controller.
 
-## 4. Files
-- `digital_controller.v` — synthesizable Verilog module.
-- `tb_digital_controller.v` — HDL testbench with normal, reset, and disabled cases.
-- `validate_data.py` — checks all 16 supplied rows plus missing-input and out-of-range input cases.
-- `validation-results.csv` — observed results from the Python reference-model/input-validation run.
-- `practice-data-original.csv`, `data-dictionary.csv`, `validation-template-original.csv` — preserved supplied inputs.
+## 2. Project Objectives
 
-## 5. How to reproduce
-### CSV/reference-model validation
-Run with Python 3:
+- Implement a digital controller using synthesizable Verilog.
+- Create and simulate a Verilog testbench.
+- Compare expected and observed outputs.
+- Validate the supplied practice data.
+- Document assumptions, design decisions, and limitations.
+
+## 3. Source Inputs
+
+The project uses the following supplied practice files:
+
+- `practice-data-original.csv` — Original 16-row practice input.
+- `data-dictionary.csv` — Definitions of the input fields.
+- `validation-template-original.csv` — Original blank validation template.
+
+All records are synthetic practice data.
+
+The input fields are:
+
+- `case_id`
+- `reset`
+- `enable`
+- `input_a`
+- `input_b`
+- `expected_output`
+
+No physical units are specified.
+
+## 4. Design and Logic
+
+The controller uses four one-bit input signals:
+
+- `reset`
+- `enable`
+- `input_a`
+- `input_b`
+
+The output is HIGH only when reset is inactive and all other input signals are HIGH.
+
+**Boolean Expression:**
+
+`output_y = (~reset) & enable & input_a & input_b`
+
+**Reset behavior:** Active-high reset. When `reset = 1`, the output is forced to 0.
+
+**Logic type:** Combinational logic. No clock or stored state is used because sequential behavior is not specified in the task brief.
+
+## 5. Project Files
+
+| File | Description |
+|---|---|
+| `digital_controller.v` | Synthesizable Verilog module |
+| `tb_digital_controller.v` | Verilog testbench |
+| `validate_data.py` | Python input validation script |
+| `validation-results.csv` | Python validation results |
+| `validation-evidence.txt` | Validation evidence log |
+| `practice-data-original.csv` | Original practice input |
+| `practice-data-working-copy.csv` | Separate working copy |
+| `data-dictionary.csv` | Input field definitions |
+| `validation-template-original.csv` | Original blank template |
+| `truth-table.csv` | Controller truth table |
+| `digital_controller.vcd` | Simulation waveform output |
+| `simulation-result.png` | Simulation screenshot |
+
+## 6. Tools and Technologies
+
+- Verilog HDL
+- Icarus Verilog 13.0
+- Python 3
+- Visual Studio Code
+- CSV files
+- GitHub
+
+## 7. How to Run the Project
+
+### A. Python Data Validation
+
+Install Python 3 and run:
+
 ```bash
 python3 validate_data.py
 ```
-The script writes/refreshes `validation-results.csv`.
 
-### HDL simulation
-Install an HDL simulator such as Icarus Verilog, then run:
+The script checks the supplied input records and additional invalid-input cases.
+
+It generates or updates:
+
+`validation-results.csv`
+
+### B. Verilog HDL Simulation
+
+Install Icarus Verilog and run the following commands from the project root folder:
+
 ```bash
 iverilog -g2012 -o controller_test digital_controller.v tb_digital_controller.v
+```
+
+Then execute:
+
+```bash
 vvp controller_test
 ```
-Expected console output includes `ALL HDL TESTS PASSED`.
 
-## 6. Validation status and evidence
-`validation-results.csv` records expected and observed results for all 16 supplied rows, plus:
-- `EDGE_MISSING`: missing `input_a` must be rejected.
-- `EDGE_RANGE`: `input_a=2` violates the one-bit input constraint and must be rejected.
+The testbench checks the controller output against the expected output.
 
-Important limitation: this environment did not have an HDL simulator installed when this package was prepared. Therefore, the CSV results are from the Python reference model and input validator, not from executing the Verilog testbench. Run the HDL simulation command above before claiming HDL simulation has passed, and retain its console log or screenshot as additional evidence.
+## 8. Validation Results
 
-## 7. Limitations
-- The brief does not define timing, clocking, latency, electrical characteristics, or a physical interface.
-- The active-high reset interpretation and combinational behavior are documented assumptions inferred from the supplied table.
-- This is not a hardware-tested or production-ready design.
-## Simulation Results
+### A. Python Input Validation
 
-The Verilog testbench was executed using Icarus Verilog.
+- Total checks: 18
+- Passed: 18
+- Failed: 0
 
+Validation cases include:
+
+- 16 supplied practice input records.
+- Missing input case: `EDGE_MISSING`.
+- Out-of-range input case: `EDGE_RANGE`.
+
+Both invalid-input cases are expected to be rejected.
+
+### B. Verilog HDL Simulation
+
+The HDL testbench was executed using Icarus Verilog.
+
+**Simulation summary:**
+
+- Exhaustive input combinations: 16
+- Additional validation cases: 3
 - Total checks: 19
 - Passed: 19
 - Failed: 0
-- Result: ALL TESTS PASSED
 
-### Simulation Evidence
+**Final Result: ALL TESTS PASSED**
 
-![Simulation Result](simulation-result.png)
+### C. Additional HDL Validation Cases
+
+| Test ID | Test Case | Expected | Observed | Result |
+|---|---|---:|---:|---|
+| V1 | Reset overrides | 0 | 0 | PASS |
+| V2 | Normal operation | 1 | 1 | PASS |
+| V3 | Enable low blocks | 0 | 0 | PASS |
+
+## 9. Simulation Evidence
+
+The simulation result screenshot and supporting files are included in the repository.
+
+- `simulation-result.png`
+- `validation-evidence.txt`
+- `validation-results.csv`
+- `digital_controller.vcd`
+
+The HDL simulation result confirms 19 successful checks with zero failures.
+
+## 10. Assumptions and Design Decisions
+
+1. All controller inputs are one-bit binary signals.
+2. Only 0 and 1 are valid input values.
+3. Reset is interpreted as active-high.
+4. The output is asserted only when reset is inactive and enable, input_a, and input_b are all HIGH.
+5. Missing or out-of-range CSV values are rejected by the Python validation script.
+6. The design is combinational because the task brief does not specify clocked behavior.
+
+## 11. Limitations
+
+- This project is a simulation and learning exercise.
+- No physical hardware implementation or testing was performed.
+- Timing, clock frequency, latency, electrical characteristics, and physical interface requirements are not defined.
+- Reset polarity and combinational behavior are documented design assumptions.
+- The results demonstrate simulation and input validation, not real hardware performance.
+
+## 12. Conclusion
+
+The Digital Controller project was implemented using synthesizable Verilog HDL and verified using a Verilog testbench.
+
+Python input validation completed with 18 successful checks and zero failures.
+
+Icarus Verilog simulation completed with 19 successful checks and zero failures.
+
+The project includes source files, testbench, validation results, simulation evidence, and documentation.
+
+**Project Status: Simulation Completed Successfully.**
