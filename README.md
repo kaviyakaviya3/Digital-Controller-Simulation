@@ -191,5 +191,6 @@ Icarus Verilog simulation completed with 19 successful checks and zero failures.
 The project includes source files, testbench, validation results, simulation evidence, and documentation.
 
 ![Simulation Result](https://github.com/kaviyakaviya3/Digital-Controller-Simulation/raw/main/simulation-result.png)
+simulation_report.md — Task 04 simulation report documenting timing assumptions, validation results, waveform evidence, and limitations.
 
 **Project Status: Simulation Completed Successfully.**
