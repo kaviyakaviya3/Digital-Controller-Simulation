@@ -14,7 +14,7 @@ This is a simulation and learning exercise. It is not a real client project or a
 - Create and simulate a Verilog testbench.
 - Compare expected and observed outputs.
 - Validate the supplied practice data.
-- Document assumptions, design decisions, and limitations.
+- Document assumptions, design decisions, timing behaviour, and limitations.
 
 ## 3. Source Inputs
 
@@ -50,11 +50,13 @@ The output is HIGH only when reset is inactive and all other input signals are H
 
 **Boolean Expression:**
 
-`output_y = (~reset) & enable & input_a & input_b`
+```verilog
+output_y = (~reset) & enable & input_a & input_b
+```
 
-**Reset behavior:** Active-high reset. When `reset = 1`, the output is forced to 0.
-
-**Logic type:** Combinational logic. No clock or stored state is used because sequential behavior is not specified in the task brief.
+- Reset behavior: Active-high reset. When `reset = 1`, the output is forced to 0.
+- Logic type: Combinational logic.
+- No clock or stored state is used because sequential behavior is not specified in the task brief.
 
 ## 5. Project Files
 
@@ -72,6 +74,7 @@ The output is HIGH only when reset is inactive and all other input signals are H
 | `truth-table.csv` | Controller truth table |
 | `digital_controller.vcd` | Simulation waveform output |
 | `simulation-result.png` | Simulation screenshot |
+| `simulation_report.md` | Task 04 simulation report documenting timing assumptions, validation results, waveform evidence, and limitations |
 
 ## 6. Tools and Technologies
 
@@ -112,7 +115,7 @@ Then execute:
 vvp controller_test
 ```
 
-The testbench checks the controller output against the expected output.
+The testbench checks the controller output against the expected output and generates a VCD waveform file.
 
 ## 8. Validation Results
 
@@ -152,31 +155,62 @@ The HDL testbench was executed using Icarus Verilog.
 | V2 | Normal operation | 1 | 1 | PASS |
 | V3 | Enable low blocks | 0 | 0 | PASS |
 
-## 9. Simulation Evidence
+## 9. Task 04 — Timing and Simulation Report
 
-The simulation result screenshot and supporting files are included in the repository.
+Task 04 documents the timing assumptions and simulation results of the digital controller.
+![Simulation Result](simulation-result.png)
 
-- `simulation-result.png`
-- `validation-evidence.txt`
-- `validation-results.csv`
-- `digital_controller.vcd`
+### Timing Assumptions
 
-The HDL simulation result confirms 19 successful checks with zero failures.
+- Timescale: `1ns/1ps`
+- Each test case uses a delay of 10 ns.
+- No clock signal is used because the controller is combinational.
+- The testbench applies input values and checks the output after 10 ns.
+- Total simulation duration: 190 ns.
+
+### Simulation Procedure
+
+1. Apply all 16 possible input combinations.
+2. Calculate the expected output independently.
+3. Compare expected and observed outputs.
+4. Execute three additional validation cases.
+5. Generate the waveform file named `digital_controller.vcd`.
+
+### Simulation Summary
+
+- Exhaustive test cases: 16
+- Additional validation cases: 3
+- Total checks: 19
+- Failed checks: 0
+- Overall result: ALL TESTS PASSED
+
+### Waveform Evidence
+
+The testbench generates `digital_controller.vcd` using `$dumpfile` and `$dumpvars`.
+
+The VCD file records changes in `reset`, `enable`, `input_a`, `input_b`, and `output_y` during simulation.
+
+For the complete Task 04 report, see:
+
+`simulation_report.md`
 
 ## 10. Assumptions and Design Decisions
 
-1. All controller inputs are one-bit binary signals.
-2. Only 0 and 1 are valid input values.
-3. Reset is interpreted as active-high.
-4. The output is asserted only when reset is inactive and enable, input_a, and input_b are all HIGH.
-5. Missing or out-of-range CSV values are rejected by the Python validation script.
-6. The design is combinational because the task brief does not specify clocked behavior.
+- All controller inputs are one-bit binary signals.
+- Only 0 and 1 are valid input values.
+- Reset is interpreted as active-high.
+- The output is asserted only when reset is inactive and `enable`, `input_a`, and `input_b` are all HIGH.
+- Missing or out-of-range CSV values are rejected by the Python validation script.
+- The design is combinational because the task brief does not specify clocked behavior.
+- The 10 ns testbench delay is a simulation checking interval, not a measured hardware propagation delay.
 
 ## 11. Limitations
 
 - This project is a simulation and learning exercise.
 - No physical hardware implementation or testing was performed.
-- Timing, clock frequency, latency, electrical characteristics, and physical interface requirements are not defined.
+- No real hardware propagation delay measurement was performed.
+- No physical timing signoff or timing closure is claimed.
+- Clock frequency, latency, electrical characteristics, and physical interface requirements are not defined.
 - Reset polarity and combinational behavior are documented design assumptions.
 - The results demonstrate simulation and input validation, not real hardware performance.
 
@@ -188,9 +222,8 @@ Python input validation completed with 18 successful checks and zero failures.
 
 Icarus Verilog simulation completed with 19 successful checks and zero failures.
 
-The project includes source files, testbench, validation results, simulation evidence, and documentation.
+Task 04 documents the timing assumptions, validation results, waveform evidence, and limitations.
 
-![Simulation Result](https://github.com/kaviyakaviya3/Digital-Controller-Simulation/raw/main/simulation-result.png)
-simulation_report.md — Task 04 simulation report documenting timing assumptions, validation results, waveform evidence, and limitations.
+The project includes source files, testbench, validation results, simulation evidence, and documentation.
 
 **Project Status: Simulation Completed Successfully.**
