@@ -4,7 +4,7 @@
 // Reset  : active-high (reset = 1 forces output_y = 0)
 // Type   : purely combinational, synthesizable
 // -----------------------------------------------------------------------------
-`timescale 1ns/1ps
+timescale 1ns/1ps
 
 module digital_controller (
     input  wire reset,     // active-high reset
