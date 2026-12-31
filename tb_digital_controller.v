@@ -1,44 +1,87 @@
+// -----------------------------------------------------------------------------
+// Testbench : tb_digital_controller
+// Part 1    : exhaustive test of all 16 input combinations
+// Part 2    : three named validation cases (expected vs observed)
+// -----------------------------------------------------------------------------
 `timescale 1ns/1ps
-module tb_digital_controller;
-    reg reset, enable, input_a, input_b;
-    wire output_y;
-    integer errors = 0;
 
+module tb_digital_controller;
+
+    reg  reset, enable, input_a, input_b;
+    wire output_y;
+
+    reg  expected_y;
+    integer i;
+    integer errors;
+    integer total;
+
+    // Device under test
     digital_controller dut (
-        .reset(reset), .enable(enable),
-        .input_a(input_a), .input_b(input_b),
+        .reset   (reset),
+        .enable  (enable),
+        .input_a (input_a),
+        .input_b (input_b),
         .output_y(output_y)
     );
 
-    task check_case;
-        input expected;
-        input [8*32-1:0] label;
+    // Compare observed output with expected value and report
+    task check;
+        input        exp;
+        input [8*28-1:0] label;
         begin
-            #1;
-            if (output_y !== expected) begin
-                $display("FAIL %0s expected=%b observed=%b", label, expected, output_y);
+            total = total + 1;
+            if (output_y === exp)
+                $display("PASS | %0s | reset=%b enable=%b a=%b b=%b | expected=%b observed=%b",
+                         label, reset, enable, input_a, input_b, exp, output_y);
+            else begin
                 errors = errors + 1;
-            end else begin
-                $display("PASS %0s expected=%b observed=%b", label, expected, output_y);
+                $display("FAIL | %0s | reset=%b enable=%b a=%b b=%b | expected=%b observed=%b",
+                         label, reset, enable, input_a, input_b, exp, output_y);
             end
         end
     endtask
 
     initial begin
-        // Normal enabled case: all required conditions true.
-        reset=0; enable=1; input_a=1; input_b=1;
-        check_case(1'b1, "normal_enabled");
+        $dumpfile("digital_controller.vcd");
+        $dumpvars(0, tb_digital_controller);
 
-        // Reset asserted: output must be forced low.
-        reset=1; enable=1; input_a=1; input_b=1;
-        check_case(1'b0, "reset_asserted");
+        errors = 0;
+        total  = 0;
 
-        // Controller disabled: output must be low.
-        reset=0; enable=0; input_a=1; input_b=1;
-        check_case(1'b0, "disabled");
+        // ---------------- Part 1: all 16 combinations ----------------
+        $display("=== Part 1: Exhaustive test (16 combinations) ===");
+        for (i = 0; i < 16; i = i + 1) begin
+            {reset, enable, input_a, input_b} = i[3:0];
+            // Expected value written independently of the DUT expression
+            if (reset == 1'b0 && enable == 1'b1 && input_a == 1'b1 && input_b == 1'b1)
+                expected_y = 1'b1;
+            else
+                expected_y = 1'b0;
+            #10;
+            check(expected_y, "exhaustive");
+        end
 
-        if (errors == 0) $display("ALL HDL TESTS PASSED");
-        else $display("HDL TESTS FAILED: %0d", errors);
+        // ---------------- Part 2: validation cases ----------------
+        $display("=== Part 2: Validation cases ===");
+
+        // V1: reset overrides everything -> output must be 0
+        {reset, enable, input_a, input_b} = 4'b1111; #10;
+        check(1'b0, "V1 reset overrides");
+
+        // V2: normal operation, all conditions met -> output must be 1
+        {reset, enable, input_a, input_b} = 4'b0111; #10;
+        check(1'b1, "V2 normal operation");
+
+        // V3: enable low blocks output -> output must be 0
+        {reset, enable, input_a, input_b} = 4'b0011; #10;
+        check(1'b0, "V3 enable low blocks");
+
+        // ---------------- Summary ----------------
+        $display("=== Summary: %0d checks, %0d failed ===", total, errors);
+        if (errors == 0) $display("RESULT: ALL TESTS PASSED");
+        else             $display("RESULT: TESTS FAILED");
+
         $finish;
     end
+
 endmodule
